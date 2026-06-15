@@ -1,0 +1,23 @@
+* simply:
+
+ #+begin_src bash
+
+   mkdir test_emacs
+   cd test_emacs
+   cp /home/rxe/working/configuration/emacs/dotemacs/early-init.el .
+   cp /home/rxe/working/configuration/emacs/dotemacs/init_xxx.py init.el
+
+   ln -s /home/rxe/working/configuration/emacs/configs/ rinit
+
+   emacs  --init-directory test_emacs
+
+ #+end_src
+
+
+* icons / emojis
+  ;; M-x all-the-icons-install-fonts
+  ;; M-x nerd-icons-install-fonts
+
+
+
+
