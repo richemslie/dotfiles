@@ -59,10 +59,8 @@
 ;;--- python ----------------------------------------------------------------------
 ;;
 
-;; :ensure nil - seems to be broken.... using melpa... for now... XXX
 (use-package python-mode
   :ensure t
-  ;;:hook (python-mode . lsp-deffered)
   :custom
   (python-shell-interpreter "python3"))
 
@@ -87,51 +85,6 @@
 (use-package pyvenv
   :config
   (pyvenv-mode 1))
-
-; XXX these even used anywhere???
-; '(py-dedent-keep-relative-column nil)
-; '(py-indent-offset 4)
-
-;;
-;;--- pyel ----------------------------------------------------------------------
-;;
-;; XXX this was for pyel, I think this long deprecated... and not using it
-;; (defun delete_newline (str)
-;;   (replace-regexp-in-string "\n$" "" str) )
-
-;; (defun run-pyel-command (s0 s1)
-;;   (shell-command-to-string
-;;    (concat "/usr/bin/env pyel "
-;;            (shell-quote-argument s0)
-;;            " "
-;;            (shell-quote-argument s1))))
-
-;; (defun do_pyel_stuff ()
-;;   (interactive)
-;;   (let ((fn_name (read-string "Fn: " ""))
-;;         (s_line (buffer-substring-no-properties (line-beginning-position) (line-end-position))))
-;;     (end-of-line)
-;;     (newline)
-;;     (insert (run-pyel-command fn_name s_line))))
-
-;; (defun do_pyel_stuff2 ()
-;;   (interactive)
-;;   (let ((fn_name (read-string "Fn: " ""))
-;;         (s_end (buffer-substring-no-properties (point) (line-end-position))))
-;;     (insert (delete_newline (run-pyel-command fn_name s_end)))))
-
-;; (global-set-key (kbd "C-;") 'do_pyel_stuff)
-;; (global-set-key (kbd "C-:") 'do_pyel_stuff2)
-
-
-;;--- slime / CL ---------------------------------------------------------------
-;; (use-package slime
-;;   :config
-;;   (setq inferior-lisp-program "sbcl"))
-
-;;(use-package slime
-;;  :config
-;;  (setq inferior-lisp-program "clisp"))
 
 
 ;;--- Nim ----------------------------------------------------------------------

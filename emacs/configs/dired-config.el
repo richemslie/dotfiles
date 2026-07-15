@@ -38,9 +38,4 @@
         ("\\.html?\\'" "librewolf")
         ("\\.cue?\\'" "audacious")))
 
-; XXX not working
-;(use-package dired-open
-;  :ensure t
-;  :bind (:map dired-mode-map
-;              ("O" . dired-open-xdg)))
 

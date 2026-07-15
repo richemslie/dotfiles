@@ -44,7 +44,6 @@
 (defun rxe/org-my-colours ()
   (require 'doom-themes)
 
-  ; yuk code, but just playing around
   (let* ((d1 (lambda (x) (doom-lighten "#DFAF8F" x)))
          (d2 (lambda (x) (doom-lighten "#BFEBBF" x)))
          (all `((org-level-1 ,(funcall d1 0.2))
@@ -63,14 +62,6 @@
   (setq org-ellipsis " ▾")
   (rxe/org-font-setup)
   (rxe/org-my-colours))
-
-; XXX nice idea, looks terrible
-;(add-hook 'org-mode-hook (lambda ()
-;   "Beautify Org Checkbox Symbol"
-;   (push '("[ ]" .  "☐") prettify-symbols-alist)
-;   (push '("[X]" . "☑" ) prettify-symbols-alist)
-;   (push '("[-]" . "❍" ) prettify-symbols-alist)
-;   (prettify-symbols-mode)))
 
 
 ;;------------------------------------------------------------------------------------
@@ -205,7 +196,14 @@
 (setq org-agenda-skip-timestamp-if-done t)
 (setq org-agenda-start-on-weekday 0)
 
-(setq rxe/agenda-directories '("~/working/org/ongoing"))
+;;; Org base directory — override in your local config
+;; e.g.  (setq rxe/org-dir "~/my-org/")
+(setq rxe/org-dir nil)
+
+(defconst rxe/agenda-directories-raw '("~/.dotfiles/emacs/examples/org"))
+(defun rxe/get-agenda-directories ()
+  "Return org agenda directories, using rxe/org-dir if set.")
+(or rxe/org-dir (and (boundp 'rxe/agenda-directories-raw) rxe/agenda-directories-raw)))
 (defun rxe/refresh-agenda-files ()
   (interactive)
   (let* ((walk-files (car (mapcar
@@ -239,13 +237,12 @@
          ((org-agenda-files org-agenda-files)))))
 
 (setq org-capture-templates
-      '(("t" "Simple Todo" entry (file+headline "~/working/org/ongoing/inbox.org" "refile / todo")
-         "* your todo here%?\n")
-        ("d" "DuckDuck Go" entry (file+headline "~/working/org/ongoing/inbox.org" "Lazy online search")
-         "* search online for: %?\n")))
+;;--- capture (set your own file+headline targets in local config)
+(setq org-capture-templates nil);;      '(("t" "Simple Todo" entry (file+headline rxe/inbox-file "refile / todo")
+;;         "* your todo here%?\n")
+;;        ("d" "DuckDuck Go" entry (file+headline rxe/inbox-file "Lazy online search")
+;;         "* search online for: %?\n")))
 
-;; XXX this was only used from tasks.org
-;;(setq org-archive-location "~/working/org/archive/done.org::datetree/* From %s")
 (setq org-archive-location "::* COMMENT archive")
 
 ;;------------------------------------------------------------------------------------
@@ -259,7 +256,6 @@
 ;;------------------------------------------------------------------------------------
 
 
-;; XXX must be a better way??
 (push '("el" . "src elisp") org-structure-template-alist)
 (push '("cl" . "src lisp") org-structure-template-alist)
 (push '("js" . "src js") org-structure-template-alist)

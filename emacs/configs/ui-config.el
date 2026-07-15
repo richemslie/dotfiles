@@ -4,9 +4,6 @@
 ;; Font Configuration ----------------------------------------------------------
 ;;
 
-;; XXX default sizes for computers other than spot2 (ie laptop)
-;; condor:  :height 150
-
 ;; good font, no italics
 (set-face-attribute 'default nil :font "Fira Code" :height 135)
 
@@ -71,30 +68,6 @@
   :config
   (setq which-key-idle-delay 0.3))
 
-;;
-;;--- minions ----------------------------------------------------------------------
-;; switched to doom mode line
-;;
-;; modeline stuff... maybe own file??? XXX
-
-;; (use-package minions
-;;   :config
-;;   (setq minions-mode-line-delimiters '("" . ""))
-;;   (setq minions-mode-line-lighter "₪")
-;;   (minions-mode))
-
-;; (setq rxe/mode-line-format
-;;       '("%e" mode-line-front-space mode-line-mule-info mode-line-client mode-line-modified
-;;         mode-44line-remote mode-line-frame-identification mode-line-buffer-identification "   "
-;;         mode-line-position "  " minions-mode-line-modes mode-line-misc-info mode-line-end-spaces))
-
-;; (setq-default mode-line-format rxe/mode-line-format)
-
-
-;; note doom-modeline does not use all-the-icons anymore
-;;(use-package all-the-icons)
-;; M-x all-the-icons-install-fonts
-
 (use-package nerd-icons)
 ;; M-x nerd-icons-install-fonts
 
@@ -103,18 +76,12 @@
   (doom-modeline-mode 1))
 
 ;;
-;;--- spot2 specific ----------------------------------------------------------------------
+;;--- machine-specific settings --------------------------------------------------------
 ;;
+;; Load local UI overrides (frame size, font size, etc.) — not committed.
+;; Copy local-ui.el.example to local-ui.el and customize.
 
-(when (string-equal rxe/hostname "spot2")
-  ;; set the window size (frame)
-  (when window-system (set-frame-size (selected-frame) 200 50)))
-;;
-;;--- condor specific ----------------------------------------------------------------------
-;;
-
-;; (when (string-equal rxe/hostname "condor")
-;;   (when window-system
-;;      (toggle-frame-maximized)))
-
+(let ((local-ui (expand-file-name "local-ui.el" user-emacs-directory)))
+  (when (file-exists-p local-ui)
+    (load local-ui)))
 

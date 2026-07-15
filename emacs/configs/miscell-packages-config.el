@@ -61,65 +61,8 @@
   (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
 
 ;;
-;;--- eww ----------------------------------------------------------------------
-;;
-;; want default browser to still be firefox (XXX for now)
-;;(setq browse-url-browser-function 'eww-browse-url)
-
-
-;;--- smart/expand region -----------------------------------------------------------
+;;--- expand-region -----------------------------------------------------------
 
 (use-package expand-region
   :config
   (global-set-key (kbd "C-SPC") 'er/expand-region))
-
-;;(use-package smart-region
-;;  :config
-;;  (global-set-key (kbd "C-SPC") 'smart-region))
-
-;;
-;;--- flycheck ----------------------------------------------------------------------
-;;
-;; ;; flycheck
-;; (use-package flycheck
-;;   :init (global-flycheck-mode))
-
-;; (flycheck-define-checker proselint
-;;   "A linter for prose."
-;;   :command ("proselint" source-inplace)
-;;   :error-patterns
-;;   ((warning line-start (file-name) ":" line ":" column ": "
-;;         (id (one-or-more (not (any " "))))
-;;         (message) line-end))
-;;   :modes (text-mode markdown-mode gfm-mode org-mode))
-
-
-;;
-;;--- eshell  ----------------------------------------------------------------------
-;;
-
-;; (use-package eshell-git-prompt)
-;; (use-package eshell
-;;   :config
-;;   (eshell-git-prompt-use-theme 'powerline))
-
-;; ;;
-;; ;;--- yasnippet  ----------------------------------------------------------------------
-;; ;;
-;; (use-package yasnippet
-;;   :ensure t
-;;   :init
-;;   (yas-global-mode 1)
-;;   :config
-;;   (add-to-list 'yas-snippet-dirs (locate-user-emacs-file "snippets")))
-
-;; (define-key yas-minor-mode-map (kbd "<tab>") nil)
-;; (define-key yas-minor-mode-map (kbd "TAB") nil)
-;; (define-key yas-minor-mode-map (kbd "`") yas-maybe-expand)
-
-;; ;;keys for navigation
-;; (define-key yas-keymap [(tab)]       nil)
-;; (define-key yas-keymap (kbd "TAB")   nil)
-;; (define-key yas-keymap [(shift tab)] nil)
-;; (define-key yas-keymap [backtab]     nil)
-;; (define-key yas-keymap (kbd "`") 'yas-next-field-or-maybe-expand)

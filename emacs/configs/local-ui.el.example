@@ -1,0 +1,15 @@
+;; -*- lexical-binding: t -*-
+;;
+;; Machine-specific UI settings — copy to local-ui.el and customize.
+;; local-ui.el is git-ignored and won't be committed.
+
+;; --- Frame size (example: desktop with large monitor) ---
+(when window-system
+  (set-frame-size (selected-frame) 200 50))
+
+;; --- Alternative: maximize on laptop ---
+;; (when window-system
+;;   (toggle-frame-maximized))
+
+;; --- Font overrides (example: larger font for HiDPI) ---
+;; (set-face-attribute 'default nil :font "Fira Code" :height 150)
